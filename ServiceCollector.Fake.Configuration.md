@@ -25,3 +25,41 @@ The Service property holds the instance of the fake service being configured. Th
 
 **Type**
 TService: The type of the service being faked.
+
+# **FakeConfigurationWithMultiEnvironment<TService>** Class : 
+
+The **FakeConfigurationWithMultiEnvironment<TService>** class allows the configuration of fake services for multiple environments.
+
+ This class provides a mechanism to set up different fake implementations of a service based on the target environment, facilitating testing and development across various stages (e.g., Development, Staging, Production).
+
+<pre>
+namespace ServiceCollector.Fake.Configuration
+{
+    public class FakeConfigurationWithMultiEnvironment<TService>
+        where TService : class
+    {
+        private readonly string _currentEnv;
+        public IDictionary<string, TService> Services { get; private set; }
+
+        public FakeConfigurationWithMultiEnvironment(string currentEnv)
+        {
+            _currentEnv = currentEnv;
+            Services = new Dictionary<string, TService>();
+        }
+
+        public void Add(string targetEnvironment, Action<TService> service)
+        {
+            var serviceObject = BaseGenerator.Create<TService>();
+            service(serviceObject);
+            Services.Add(targetEnvironment, serviceObject);
+        }
+
+        public void Add(Action<TService> service)
+        {
+            var serviceObject = BaseGenerator.Create<TService>();
+            service(serviceObject);
+            Services.Add(_currentEnv, serviceObject);
+        }
+    }
+}
+</pre>
