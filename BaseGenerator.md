@@ -1,1 +1,1 @@
-The BaseGenerator class provides a mechanism to create instances of objects with fake data using the AutoFixture library customized with AutoNSubstitute. This is particularly useful for generating test data and creating mock objects for unit testing.
+The **BaseGenerator **class provides a mechanism to create instances of objects with fake data using the **AutoFixture **library customized with **AutoNSubstitute**.
