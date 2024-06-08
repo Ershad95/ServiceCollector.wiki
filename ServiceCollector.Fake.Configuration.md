@@ -63,3 +63,50 @@ namespace ServiceCollector.Fake.Configuration
     }
 }
 </pre>
+
+# ServiceConfigExtension
+The **ServiceConfigExtension** class provides extension methods for configuring fake services in your application using the IServiceConfig interface. 
+
+These methods facilitate testing and development by allowing you to replace real service implementations with fake ones under specified environments.
+
+### FakeInMultiEnvironments<TService> method : 
+
+<pre>
+public static IServiceConfig FakeInMultiEnvironments<TService>(
+    this IServiceConfig serviceConfig,
+    Action<FakeConfigurationWithMultiEnvironment<TService>> action,
+    string currentEnvironment = "Development")
+    where TService : class
+</pre>
+
+**Parameters**:
+
+**serviceConfig**: The IServiceConfig instance to which the fake service will be added.
+
+**action**: An action to configure the fake service for multiple environments.
+
+**currentEnvironment**: The environment in which the application is currently running (default is "Development").
+
+**Returns:**
+
+IServiceConfig: The same IServiceConfig instance with the fake service configured for the specified environment.
+
+<pre>
+serviceConfig.FakeInMultiEnvironments<IMyService>(config =>
+{
+    config.Add("Development", service =>
+    {
+        service.DoSomething().Returns("Development Fake Result");
+    });
+
+    config.Add("Staging", service =>
+    {
+        service.DoSomething().Returns("Staging Fake Result");
+    });
+
+    config.Add("Production", service =>
+    {
+        service.DoSomething().Returns("Production Fake Result");
+    });
+});
+</pre>
